@@ -634,7 +634,8 @@ class TestValidationErrorMessages(TestCase):
         )
         self.assertEqual(
             message,
-            "Too many items match the given schema (expected at most 2)",
+            "Too many items match the given schema "
+            "(expected at most 2; 'foo', 'bar', 'baz' were unexpected)",
         )
 
     def test_contains_too_many_both_constrained(self):
@@ -648,7 +649,9 @@ class TestValidationErrorMessages(TestCase):
         )
         self.assertEqual(
             message,
-            "Too many items match the given schema (expected at most 4)",
+            "Too many items match the given schema "
+            "(expected at most 4; 'foo', 'foo', 'foo', 'foo', 'foo' "
+            "were unexpected)",
         )
 
     def test_exclusiveMinimum(self):
@@ -1468,7 +1471,8 @@ class TestValidationErrorDetails(TestCase):
                 error.json_path,
             ),
             (
-                "Too many items match the given schema (expected at most 2)",
+                "Too many items match the given schema "
+                "(expected at most 2; 'foo', 'bar', 'baz' were unexpected)",
                 "maxContains",
                 2,
                 ["foo", 2, "bar", 4, "baz", "quux"],

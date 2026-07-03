@@ -92,6 +92,7 @@ def contains(validator, contains, instance, schema):
         return
 
     matches = 0
+    matched = []
     min_contains = schema.get("minContains", 1)
     max_contains = schema.get("maxContains", len(instance))
 
@@ -100,10 +101,14 @@ def contains(validator, contains, instance, schema):
     for each in instance:
         if contains_validator.is_valid(each):
             matches += 1
+            matched.append(each)
             if matches > max_contains:
-                yield ValidationError(
+                error = (
                     "Too many items match the given schema "
-                    f"(expected at most {max_contains})",
+                    f"(expected at most {max_contains}; %s %s unexpected)"
+                )
+                yield ValidationError(
+                    error % extras_msg(matched),
                     validator="maxContains",
                     validator_value=max_contains,
                 )
