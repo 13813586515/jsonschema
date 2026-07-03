@@ -115,7 +115,7 @@ def additionalItems(validator, aI, instance, schema):
         for index, item in enumerate(instance[len_items:], start=len_items):
             yield from validator.descend(item, aI, path=index)
     elif not aI and len(instance) > len(schema.get("items", [])):
-        error = "Additional items are not allowed (%s %s unexpected)"
+        error = "Additional items are not allowed (%s unexpected)"
         yield ValidationError(
             error % _utils.extras_msg(instance[len(schema.get("items", [])):]),
         )
@@ -328,7 +328,7 @@ def unevaluatedItems_draft2019(validator, unevaluatedItems, instance, schema):
         if index not in evaluated_item_indexes
     ]
     if unevaluated_items:
-        error = "Unevaluated items are not allowed (%s %s unexpected)"
+        error = "Unevaluated items are not allowed (%s unexpected)"
         yield ValidationError(error % _utils.extras_msg(unevaluated_items))
 
 
@@ -438,12 +438,12 @@ def unevaluatedProperties_draft2019(validator, uP, instance, schema):
 
     if unevaluated_keys:
         if uP is False:
-            error = "Unevaluated properties are not allowed (%s %s unexpected)"
+            error = "Unevaluated properties are not allowed (%s unexpected)"
             extras = sorted(unevaluated_keys, key=str)
             yield ValidationError(error % _utils.extras_msg(extras))
         else:
             error = (
                 "Unevaluated properties are not valid under "
-                "the given schema (%s %s unevaluated and invalid)"
+                "the given schema (%s unevaluated and invalid)"
             )
             yield ValidationError(error % _utils.extras_msg(unevaluated_keys))
