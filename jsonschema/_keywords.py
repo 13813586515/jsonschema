@@ -52,7 +52,7 @@ def additionalProperties(validator, aP, instance, schema):
             error = f"{joined} {verb} not match any of the regexes: {patterns}"
             yield ValidationError(error)
         else:
-            error = "Additional properties are not allowed (%s %s unexpected)"
+            error = "Additional properties are not allowed (%s unexpected)"
             yield ValidationError(error % extras_msg(sorted(extras, key=str)))
 
 
@@ -400,7 +400,7 @@ def unevaluatedItems(validator, unevaluatedItems, instance, schema):
         if index not in evaluated_item_indexes
     ]
     if unevaluated_items:
-        error = "Unevaluated items are not allowed (%s %s unexpected)"
+        error = "Unevaluated items are not allowed (%s unexpected)"
         yield ValidationError(error % extras_msg(unevaluated_items))
 
 
@@ -425,13 +425,13 @@ def unevaluatedProperties(validator, unevaluatedProperties, instance, schema):
 
     if unevaluated_keys:
         if unevaluatedProperties is False:
-            error = "Unevaluated properties are not allowed (%s %s unexpected)"
+            error = "Unevaluated properties are not allowed (%s unexpected)"
             extras = sorted(unevaluated_keys, key=str)
             yield ValidationError(error % extras_msg(extras))
         else:
             error = (
                 "Unevaluated properties are not valid under "
-                "the given schema (%s %s unevaluated and invalid)"
+                "the given schema (%s unevaluated and invalid)"
             )
             yield ValidationError(error % extras_msg(unevaluated_keys))
 
