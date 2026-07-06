@@ -87,6 +87,24 @@ def const(validator, const, instance, schema):
         yield ValidationError(f"{const!r} was expected")
 
 
+def reservedPrefixes(validator, reserved_prefixes, instance, schema):
+    """
+    Custom (non-spec) keyword: reject array items whose string value starts
+    with one of the given reserved prefixes (e.g. internal/system-reserved
+    identifier namespaces that must not appear in user-supplied data).
+    """
+    if not validator.is_type(instance, "array"):
+        return
+    matched = [
+        item for item in instance
+        if validator.is_type(item, "string")
+        and any(item.startswith(prefix) for prefix in reserved_prefixes)
+    ]
+    if matched:
+        error = "%s %s reserved and not allowed as values"
+        yield ValidationError(error % extras_msg(matched))
+
+
 def contains(validator, contains, instance, schema):
     if not validator.is_type(instance, "array"):
         return

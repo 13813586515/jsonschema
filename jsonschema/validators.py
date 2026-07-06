@@ -704,6 +704,7 @@ Draft6Validator = create(
         "patternProperties": _keywords.patternProperties,
         "properties": _keywords.properties,
         "propertyNames": _keywords.propertyNames,
+        "reservedPrefixes": _keywords.reservedPrefixes,
         "required": _keywords.required,
         "type": _keywords.type,
         "uniqueItems": _keywords.uniqueItems,
