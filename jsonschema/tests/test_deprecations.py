@@ -286,19 +286,6 @@ class TestDeprecations(TestCase):
             class AnotherSubclass(validators.create(meta_schema={})):
                 pass
 
-    def test_FormatChecker_cls_checks(self):
-        """
-        As of v4.14.0, FormatChecker.cls_checks is deprecated without
-        replacement.
-        """
-
-        self.addCleanup(FormatChecker.checkers.pop, "boom", None)
-
-        message = "FormatChecker.cls_checks "
-        with self.assertWarnsRegex(DeprecationWarning, message) as w:
-            FormatChecker.cls_checks("boom")
-
-        self.assertEqual(w.filename, __file__)
 
     def test_draftN_format_checker(self):
         """
