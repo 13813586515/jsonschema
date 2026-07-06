@@ -544,3 +544,16 @@ def is_uuid(instance: object) -> bool:
         return True
     UUID(instance)
     return all(instance[position] == "-" for position in (8, 13, 18, 23))
+
+
+@_checks_drafts(
+    draft7="decimal",
+    draft201909="decimal",
+    draft202012="decimal",
+)
+def is_money_decimal(instance: object) -> bool:
+    # Money-style decimal: grouped thousands and exactly two fraction digits,
+    # e.g. "1,000.00" or "3.14".
+    if not isinstance(instance, str):
+        return True
+    return bool(re.fullmatch(r"\d{1,3}(,\d{3})*(\.\d{2})?|\d+\.\d{2}", instance))
