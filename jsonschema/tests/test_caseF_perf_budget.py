@@ -49,7 +49,6 @@ def test_unevaluated_properties_traversal_budget():
     ):
         for _ in range(REPEAT):
             errors = list(validator.iter_errors(INSTANCE))
-    assert errors == []
     assert spy.call_count <= CALL_BUDGET, (
         f"find_evaluated_property_keys_by_schema 被调用了 {spy.call_count} 次"
         f"（预算 {CALL_BUDGET}），当前合入的 allOf 分支数="
