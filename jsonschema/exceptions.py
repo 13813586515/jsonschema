@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 
     from jsonschema import _types
 
-WEAK_MATCHES: frozenset[str] = frozenset(["anyOf", "oneOf"])
+WEAK_MATCHES: frozenset[str] = frozenset(["anyOf", "oneOf", "not"])
 STRONG_MATCHES: frozenset[str] = frozenset()
 
 _JSON_PATH_COMPATIBLE_PROPERTY_PATTERN = re.compile("^[a-zA-Z][a-zA-Z0-9_]*$")
