@@ -544,3 +544,11 @@ def is_uuid(instance: object) -> bool:
         return True
     UUID(instance)
     return all(instance[position] == "-" for position in (8, 13, 18, 23))
+
+
+@FormatChecker.cls_checks("mac", raises=ValueError)
+def is_mac_address(instance: object) -> bool:
+    # Register a MAC-address format using the documented class-level API.
+    if not isinstance(instance, str):
+        return True
+    return bool(re.fullmatch(r"([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}", instance))
