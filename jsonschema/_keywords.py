@@ -5,7 +5,6 @@ from jsonschema._utils import (
     ensure_list,
     equal,
     extras_msg,
-    find_additional_properties,
     find_evaluated_item_indexes_by_schema,
     find_evaluated_property_keys_by_schema,
     uniq,
@@ -37,7 +36,14 @@ def additionalProperties(validator, aP, instance, schema):
     if not validator.is_type(instance, "object"):
         return
 
-    extras = set(find_additional_properties(instance, schema))
+    properties = schema.get("properties", {})
+    patterns = "|".join(schema.get("patternProperties", {}))
+    extras = {
+        prop
+        for prop in instance
+        if prop not in properties
+        and not (patterns and re.search(patterns, prop))
+    }
 
     if validator.is_type(aP, "object"):
         for extra in extras:
