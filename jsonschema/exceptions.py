@@ -488,3 +488,41 @@ def best_match(errors, key=relevance):
             return best
         best = smallest[0]
     return best
+
+
+def best_match_message(errors, key=relevance, default=None):
+    """
+    Return the message of the best matching error, or ``default`` if none.
+
+    This is a small convenience around `best_match` for callers that only
+    want to surface a single, most-relevant human-readable message -- for
+    example a CLI, an API error response, or a form-validation UI -- and
+    would otherwise have to remember that `best_match` returns a
+    `ValidationError` (whose ``message`` they then read) *or* ``None`` when
+    the iterable is empty, and guard against that ``None`` themselves.
+
+    Arguments:
+
+        errors (collections.abc.Iterable):
+
+            the errors to select from. See `best_match` for details on what
+            may be passed here.
+
+        key (collections.abc.Callable):
+
+            the key to use when sorting errors, forwarded to `best_match`.
+
+        default:
+
+            the value to return when ``errors`` is empty (i.e. when the
+            instance is in fact valid). Defaults to ``None``.
+
+    Returns:
+
+        the ``message`` of the best matching error, or ``default``
+
+    """
+    best = best_match(errors, key=key)
+    if best is None:
+        return default
+    return best.message
