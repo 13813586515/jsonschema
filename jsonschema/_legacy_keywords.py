@@ -68,6 +68,12 @@ def dependencies_draft4_draft6_draft7(
                 if each not in instance:
                     message = f"{each!r} is a dependency of {property!r}"
                     yield ValidationError(message)
+        elif validator.is_type(dependency, "string"):
+            # 补齐 draft4~7 相对 draft3 缺失的单一依赖写法：
+            # "dependencies": {"a": "b"}（b 是唯一依赖属性，不必包成列表）。
+            if dependency not in instance:
+                message = f"{dependency!r} is a dependency of {property!r}"
+                yield ValidationError(message)
         else:
             yield from validator.descend(
                 instance, dependency, schema_path=property,
