@@ -68,6 +68,12 @@ def dependencies_draft4_draft6_draft7(
                 if each not in instance:
                     message = f"{each!r} is a dependency of {property!r}"
                     yield ValidationError(message)
+        elif validator.is_type(dependency, "string"):
+            # draft3 allowed a single dependency as a bare property name
+            # ("dependencies": {"a": "b"}); draft4-7 dropped it. Restore it.
+            if dependency not in instance:
+                message = f"{dependency!r} is a dependency of {property!r}"
+                yield ValidationError(message)
         else:
             yield from validator.descend(
                 instance, dependency, schema_path=property,
