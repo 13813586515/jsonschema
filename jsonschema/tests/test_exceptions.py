@@ -331,6 +331,13 @@ class TestBestMatch(TestCase):
         validator = _LATEST_VERSION({})
         self.assertIsNone(exceptions.best_match(validator.iter_errors({})))
 
+    def test_not_is_weak_so_concrete_sibling_wins(self):
+        # `not` failures are generic ("... should not be valid under ...")
+        # and shouldn't mask a more concrete, actionable sibling error.
+        schema = {"not": {"type": "string"}, "minLength": 5}
+        best = self.best_match_of(instance="abc", schema=schema)
+        self.assertEqual(best.validator, "minLength")
+
 
 class TestByRelevance(TestCase):
     def test_short_paths_are_better_matches(self):
