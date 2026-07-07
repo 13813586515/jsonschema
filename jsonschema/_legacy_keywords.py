@@ -3,6 +3,7 @@ import re
 from referencing.jsonschema import lookup_recursive_ref
 
 from jsonschema import _utils
+from jsonschema._keywords import dependentRequired, dependentSchemas
 from jsonschema.exceptions import ValidationError
 
 
@@ -447,3 +448,23 @@ def unevaluatedProperties_draft2019(validator, uP, instance, schema):
                 "the given schema (%s %s unevaluated and invalid)"
             )
             yield ValidationError(error % _utils.extras_msg(unevaluated_keys))
+
+
+def dependencies_draft4_draft6_draft7_v2(validator, dependencies, instance, schema):
+    """
+    Rewritten to follow the draft2019-09+ split: dispatch each entry to the
+    ``dependentRequired`` implementation when its value is an array, and to
+    the ``dependentSchemas`` implementation otherwise.
+    """
+    if not validator.is_type(instance, "object"):
+        return
+
+    dependent_required = {
+        k: v for k, v in dependencies.items() if validator.is_type(v, "array")
+    }
+    dependent_schemas = {
+        k: v for k, v in dependencies.items()
+        if not validator.is_type(v, "array")
+    }
+    yield from dependentRequired(validator, dependent_required, instance, schema)
+    yield from dependentSchemas(validator, dependent_schemas, instance, schema)
