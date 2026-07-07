@@ -56,6 +56,27 @@ def additionalProperties(validator, aP, instance, schema):
             yield ValidationError(error % extras_msg(sorted(extras, key=str)))
 
 
+def strictProperties(validator, strictProperties, instance, schema):
+    """
+    Custom (non-spec) keyword: when set to ``true``, every property of an
+    object that is not declared in ``properties`` / ``patternProperties`` is
+    reported as an error.
+
+    Unlike ``additionalProperties: false`` this is a project-level, always-on
+    guard applied regardless of the ``additionalProperties`` setting, and it
+    lists every offending key by name so misconfigured payloads are obvious.
+    """
+    if strictProperties is not True:
+        return
+    if not validator.is_type(instance, "object"):
+        return
+
+    extras = set(find_additional_properties(instance, schema))
+    if extras:
+        error = "Strict mode: %s %s not permitted here"
+        yield ValidationError(error % extras_msg(sorted(extras, key=str)))
+
+
 def items(validator, items, instance, schema):
     if not validator.is_type(instance, "array"):
         return

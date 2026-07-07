@@ -846,6 +846,7 @@ Draft202012Validator = create(
         "properties": _keywords.properties,
         "propertyNames": _keywords.propertyNames,
         "required": _keywords.required,
+        "strictProperties": _keywords.strictProperties,
         "type": _keywords.type,
         "unevaluatedItems": _keywords.unevaluatedItems,
         "unevaluatedProperties": _keywords.unevaluatedProperties,
