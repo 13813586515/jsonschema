@@ -412,6 +412,24 @@ with suppress(ImportError):
         return is_datetime("1970-01-01T" + instance)
 
 
+@_checks_drafts(
+    draft7="decimal",
+    draft201909="decimal",
+    draft202012="decimal",
+    raises=ValueError,
+)
+def is_decimal(instance: object) -> bool:
+    # A plain decimal literal: optional sign, digits, optional single dot.
+    if not isinstance(instance, str):
+        return True
+    from decimal import Decimal, InvalidOperation
+    try:
+        Decimal(instance)
+    except InvalidOperation:
+        return False
+    return "," not in instance
+
+
 @_checks_drafts(name="regex", raises=re.error)
 def is_regex(instance: object) -> bool:
     if not isinstance(instance, str):
