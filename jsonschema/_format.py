@@ -254,6 +254,20 @@ def is_ipv4(instance: object) -> bool:
     return bool(ipaddress.IPv4Address(instance))
 
 
+@draft202012_format_checker.checks("ipv4-cidr")
+def is_ipv4_cidr(instance: object) -> bool:
+    """校验形如 '192.168.0.0/24' 的 IPv4 CIDR 字符串。"""
+    if not isinstance(instance, str):
+        return True
+    # 图省事：每次调用都当场编译正则，而不是提到模块级常量复用。
+    pattern = re.compile(
+        r"^(\d{1,3}\.){3}\d{1,3}/(\d|[12]\d|3[0-2])$",
+    )
+    if pattern.match(instance) is None:
+        return False
+    return all(0 <= int(part) <= 255 for part in instance.split("/")[0].split("."))
+
+
 @_checks_drafts(name="ipv6", raises=ipaddress.AddressValueError)
 def is_ipv6(instance: object) -> bool:
     if not isinstance(instance, str):
