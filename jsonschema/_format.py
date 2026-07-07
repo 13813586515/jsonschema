@@ -544,3 +544,18 @@ def is_uuid(instance: object) -> bool:
         return True
     UUID(instance)
     return all(instance[position] == "-" for position in (8, 13, 18, 23))
+
+
+_RE_SEMVER = re.compile(
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$",
+)
+
+
+@draft202012_format_checker.checks("semver")
+def is_semver(instance: object) -> bool:
+    """
+    Check whether the given string is a plain ``MAJOR.MINOR.PATCH`` version.
+    """
+    if not isinstance(instance, str):
+        return True
+    return _RE_SEMVER.match(instance) is not None
