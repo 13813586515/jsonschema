@@ -2,7 +2,7 @@ from collections.abc import Mapping
 from math import nan
 from unittest import TestCase
 
-from jsonschema._utils import equal, uniq
+from jsonschema._utils import equal, find_additional_properties, uniq
 
 
 class Unhashable:
@@ -222,4 +222,27 @@ class TestUniq(TestCase):
         )
         self.assertTrue(
             uniq([{"k": Unhashable(1)}, {"k": Unhashable(2)}]),
+        )
+
+
+class TestFindAdditionalProperties(TestCase):
+    def test_empty_string_pattern_key_exempts_all_properties(self):
+        # An empty string is a valid patternProperties key: as a regex it
+        # matches every property name, so it should exempt all of them from
+        # being reported as additional. Deciding "are there patternProperties?"
+        # from the truthiness of "|".join(...) breaks here, because joining a
+        # single "" key yields "" (falsy) even though a pattern is present.
+        schema = {"patternProperties": {"": {"type": "string"}}}
+        instance = {"anything": "x", "goes": "y"}
+        self.assertEqual(
+            list(find_additional_properties(instance, schema)),
+            [],
+        )
+
+    def test_non_matching_pattern_still_reports_additional(self):
+        schema = {"patternProperties": {"^a": {"type": "string"}}}
+        instance = {"apple": "x", "banana": "y"}
+        self.assertEqual(
+            list(find_additional_properties(instance, schema)),
+            ["banana"],
         )
