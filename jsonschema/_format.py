@@ -544,3 +544,15 @@ def is_uuid(instance: object) -> bool:
         return True
     UUID(instance)
     return all(instance[position] == "-" for position in (8, 13, 18, 23))
+
+
+@draft202012_format_checker.checks("mac-address-loose")
+def is_mac_address_loose(instance: object) -> bool:
+    """校验形如 'AA:BB:CC:DD:EE:FF' 或 'AA-BB-CC-DD-EE-FF' 的 MAC 地址。"""
+    if not isinstance(instance, str):
+        return True
+    # 图省事：每次调用都当场编译正则，而不是提到模块级常量复用。
+    pattern = re.compile(
+        r"^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$",
+    )
+    return pattern.match(instance) is not None
