@@ -845,6 +845,7 @@ Draft202012Validator = create(
         "prefixItems": _keywords.prefixItems,
         "properties": _keywords.properties,
         "propertyNames": _keywords.propertyNames,
+        "reservedPrefixes": _keywords.reservedPrefixes,
         "required": _keywords.required,
         "type": _keywords.type,
         "unevaluatedItems": _keywords.unevaluatedItems,
